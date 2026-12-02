@@ -87,6 +87,9 @@
   .plan li::before { content: "✓"; color: var(--green); font-weight: 800; }
   .plan li.no { color: var(--muted); }
   .plan li.no::before { content: "–"; color: #5b5f69; }
+  .offer { display: inline-block; margin: 2px 0 6px; color: #14130a; background: var(--yellow); font-weight: 800; font-size: 12px; letter-spacing: .04em;
+           padding: 3px 10px; border-radius: 999px; }
+  .was { font-size: 22px; font-weight: 600; color: #7a7f8a; text-decoration: line-through; margin-right: 6px; }
   .plans-note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 22px; }
 
   .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
@@ -132,7 +135,7 @@
       </a>
       <a class="btn big ghost" href="#planos">Ver os planos</a>
     </div>
-    <p class="fine"><b>ZIP de 183 MB com o instalador dentro.</b> Extraia, abra o instalador e pronto: não precisa instalar mais nada.<br>Comece grátis: <b>novas contas ganham 7 dias de PRO.</b></p>
+    <p class="fine"><b>ZIP de 183 MB com o instalador dentro.</b> Extraia, abra o instalador e pronto: não precisa instalar mais nada.<br>Comece grátis: <b>novas contas ganham 7 dias de PRO.</b><br><span style="color:var(--yellow)">Oferta de lançamento: PRO por R$ 49,90/mês por tempo limitado (depois, R$ 99,90).</span></p>
   </div>
 </section>
 
@@ -197,10 +200,10 @@
         </ul>
       </div>
       <div class="plan pro">
-        <span class="badge">7 DIAS GRÁTIS</span>
+        <span class="badge">OFERTA DE LANÇAMENTO</span>
         <h3>PRO</h3>
-        <div class="price">R$ 49,90 <small>/ mês</small></div>
-        <div class="alt">ou R$ 399,90 por ano (cerca de 33% de desconto)</div>
+        <div class="price"><span class="was">R$ 99,90</span>R$ 49,90 <small>/ mês</small></div>
+        <div class="alt"><b style="color:var(--yellow)">Oferta de lançamento por tempo limitado.</b> Depois, o PRO passa a custar R$ 99,90 por mês.<br>Também há o plano anual, por R$ 399,90.</div>
         <ul>
           <li>Vídeos sem limite e sem marca d'água</li>
           <li>Todos os modelos de animação e os novos</li>
@@ -212,7 +215,7 @@
         </ul>
       </div>
     </div>
-    <p class="plans-note">Novas contas ganham 7 dias de PRO (vagas limitadas), sem cartão. A assinatura é feita dentro do programa, com pagamento seguro pela Kiwify. Garantia de 7 dias.</p>
+    <p class="plans-note">Oferta de lançamento por tempo limitado. Novas contas ganham 7 dias de PRO (vagas limitadas), sem cartão. A assinatura é feita dentro do programa, com pagamento seguro pela Kiwify. Garantia de 7 dias.</p>
   </div>
 </section>
 
