@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repnovo Studio — vídeos de compilações musicais para o YouTube</title>
+<meta name="description" content="Junte as músicas, escolha a arte e o Repnovo Studio cria a animação e renderiza o vídeo para o YouTube. Para Windows. Comece grátis.">
+<meta property="og:title" content="Repnovo Studio — Menos trabalho. Mais resultado.">
+<meta property="og:description" content="Crie vídeos de compilações musicais para o YouTube em minutos. Para Windows. Comece grátis.">
+<meta property="og:image" content="logo.png">
+<link rel="icon" href="logo.png">
+<style>
+  :root {
+    --bg: #0d0e11; --bg2: #131417; --card: #1b1c20; --line: #2a2c32; --text: #eceef2; --muted: #9aa0ab;
+    --yellow: #F8D207; --yellow2: #ffe450; --green: #4fc08d;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; line-height: 1.55; }
+  a { color: inherit; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px); background: rgba(13,14,17,.82); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  header.top img { height: 34px; display: block; }
+  nav { display: flex; align-items: center; gap: 26px; }
+  nav a.link { text-decoration: none; color: var(--muted); font-size: 15px; }
+  nav a.link:hover { color: var(--text); }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--yellow); color: #14130a; font-weight: 700; text-decoration: none;
+         border-radius: 999px; padding: 12px 24px; font-size: 16px; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
+  .btn:hover { background: var(--yellow2); transform: translateY(-1px); box-shadow: 0 10px 30px rgba(248,210,7,.22); }
+  .btn.big { padding: 17px 34px; font-size: 18px; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid #3a3d45; font-weight: 600; }
+  .btn.ghost:hover { background: #1b1c20; box-shadow: none; }
+  .btn svg { width: 20px; height: 20px; }
+
+  .hero { position: relative; padding: 84px 0 56px; text-align: center; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: -20% -10% auto -10%; height: 70%;
+                  background: radial-gradient(60% 60% at 70% 20%, rgba(248,210,7,.16), transparent 70%), radial-gradient(50% 50% at 15% 60%, rgba(70,90,160,.12), transparent 70%); pointer-events: none; }
+  .hero .wrap { position: relative; }
+  .tag { display: inline-block; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--yellow); border: 1px solid rgba(248,210,7,.35);
+         background: rgba(248,210,7,.07); padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
+  h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.08; margin: 0 0 18px; letter-spacing: -.02em; }
+  h1 em { font-style: normal; color: var(--yellow); }
+  .lead { font-size: clamp(17px, 2.2vw, 21px); color: var(--muted); max-width: 720px; margin: 0 auto 32px; }
+  .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .fine { margin-top: 16px; color: var(--muted); font-size: 14px; }
+  .fine b { color: var(--text); font-weight: 600; }
+
+  .demo { padding: 8px 0 40px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .shot { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 16/9; }
+  .shot video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot span { position: absolute; left: 12px; bottom: 10px; font-size: 13px; font-weight: 600; background: rgba(0,0,0,.6); padding: 3px 10px; border-radius: 999px; }
+  .note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+  section { padding: 64px 0; }
+  h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -.01em; text-align: center; }
+  .sub { text-align: center; color: var(--muted); max-width: 640px; margin: 0 auto 40px; font-size: 18px; }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; position: relative; }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+                  background: var(--yellow); color: #14130a; font-weight: 800; margin-bottom: 14px; }
+  .step h3 { margin: 0 0 6px; font-size: 19px; }
+  .step p { margin: 0; color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; transition: border-color .15s ease, transform .15s ease; }
+  .card:hover { border-color: rgba(248,210,7,.55); transform: translateY(-2px); }
+  .card .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(248,210,7,.1); color: var(--yellow); font-size: 20px; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 860px; margin: 0 auto; }
+  .plan { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 30px; display: flex; flex-direction: column; }
+  .plan.pro { border-color: rgba(248,210,7,.65); background: linear-gradient(180deg, rgba(248,210,7,.07), var(--card) 40%); position: relative; }
+  .plan.pro .badge { position: absolute; top: -13px; right: 24px; background: var(--yellow); color: #14130a; font-weight: 800; font-size: 12px; padding: 4px 12px; border-radius: 999px; letter-spacing: .04em; }
+  .plan h3 { margin: 0; font-size: 22px; }
+  .price { font-size: 38px; font-weight: 800; margin: 8px 0 2px; letter-spacing: -.02em; }
+  .price small { font-size: 16px; font-weight: 500; color: var(--muted); }
+  .plan .alt { color: var(--muted); font-size: 14px; min-height: 22px; }
+  .plan ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+  .plan li { display: flex; gap: 10px; font-size: 15px; }
+  .plan li::before { content: "✓"; color: var(--green); font-weight: 800; }
+  .plan li.no { color: var(--muted); }
+  .plan li.no::before { content: "–"; color: #5b5f69; }
+  .plans-note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 22px; }
+
+  .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 20px; }
+  summary { cursor: pointer; font-weight: 600; padding: 14px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--yellow); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 0 0 16px; color: var(--muted); }
+
+  .final { text-align: center; background: radial-gradient(60% 120% at 50% 0%, rgba(248,210,7,.14), transparent 70%); border-top: 1px solid var(--line); }
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+  @media (max-width: 640px) { nav a.link { display: none; } .hero { padding-top: 56px; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#"><img src="logo.png" alt="Repnovo Studio"></a>
+    <nav>
+      <a class="link" href="#como-funciona">Como funciona</a>
+      <a class="link" href="#recursos">Recursos</a>
+      <a class="link" href="#planos">Planos</a>
+      <a class="link" href="#duvidas">Dúvidas</a>
+      <a class="btn" href="https://github.com/netododark/lkt-render-atualizacoes/releases/latest/download/Instalar-LKT-Render.exe">Baixar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:24px">
+  <div class="wrap">
+    <span class="tag">Para Windows 10 e 11</span>
+    <h1>Menos trabalho.<br><em>Mais resultado.</em></h1>
+    <p class="lead">Junte as músicas, escolha a arte e o Repnovo Studio cria a animação e renderiza o vídeo para o YouTube. Para quem produz compilações musicais em escala.</p>
+    <div class="cta">
+      <a class="btn big" href="https://github.com/netododark/lkt-render-atualizacoes/releases/latest/download/Instalar-LKT-Render.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+        Baixar para Windows
+      </a>
+      <a class="btn big ghost" href="#planos">Ver os planos</a>
+    </div>
+    <p class="fine"><b>Instalador único, 183 MB.</b> Não precisa instalar mais nada. Comece grátis: <b>novas contas ganham 7 dias de PRO.</b></p>
+  </div>
+</section>
+
+<section class="demo" style="padding-top:24px">
+  <div class="wrap">
+    <div class="shots">
+      <div class="shot"><video src="m1.mp4" autoplay muted loop playsinline></video><span>Clássico</span></div>
+      <div class="shot"><video src="m2.mp4" autoplay muted loop playsinline></video><span>Impacto</span></div>
+      <div class="shot"><video src="m3.mp4" autoplay muted loop playsinline></video><span>Neblina Glitch</span></div>
+      <div class="shot"><video src="m4.mp4" autoplay muted loop playsinline></video><span>Brasa</span></div>
+    </div>
+    <p class="note">Alguns dos modelos de animação, aplicados a uma arte de exemplo. Com a sua arte, o resultado é o mesmo movimento.</p>
+  </div>
+</section>
+
+<section id="como-funciona">
+  <div class="wrap">
+    <h2>Do áudio ao vídeo pronto, em três passos</h2>
+    <p class="sub">Você escolhe. O programa faz o trabalho pesado.</p>
+    <div class="steps">
+      <div class="step"><h3>Monte o compilado</h3><p>Junte as músicas numa linha do tempo, ajuste o volume e gere a lista de tempos para a descrição do YouTube.</p></div>
+      <div class="step"><h3>Arraste a arte</h3><p>Uma arte por canal ou por vídeo. Escolha o modelo da animação e, se quiser, a abertura e a intro de cada canal.</p></div>
+      <div class="step"><h3>Gere tudo</h3><p>O Repnovo Studio cria as animações e renderiza os vídeos na fila, com título, descrição e pasta de cada canal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="recursos" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>Tudo o que a produção precisa</h2>
+    <p class="sub">Pensado para quem gerencia vários canais e publica toda semana.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">▤</div><h3>Um áudio, vários canais</h3><p>O mesmo compilado vira um vídeo em cada canal, cada um com a sua arte, título e pasta.</p></div>
+      <div class="card"><div class="ico">▦</div><h3>Criação em lotes</h3><p>Arraste vários áudios e artes: o programa forma os pares e cria todos os vídeos de uma vez.</p></div>
+      <div class="card"><div class="ico">✦</div><h3>Arte Animada</h3><p>Modelos prontos que dão movimento à arte, sem precisar de editor de vídeo. Novos modelos chegam nas atualizações.</p></div>
+      <div class="card"><div class="ico">🎬</div><h3>Abertura e intro por canal</h3><p>Cada canal com a sua intro, a sua abertura e uma transição suave entre elas.</p></div>
+      <div class="card"><div class="ico">♫</div><h3>Mixagem de áudio</h3><p>Corte, mova e equalize as faixas, nivele para o volume do YouTube e gere a lista de tempos.</p></div>
+      <div class="card"><div class="ico">◎</div><h3>Content ID e trechos mudos</h3><p>Cole o texto do YouTube Studio e tire as músicas reivindicadas. Você ouve o resultado antes de usar.</p></div>
+      <div class="card"><div class="ico">⬇</div><h3>Baixador do YouTube</h3><p>Baixe o áudio ou o vídeo do seu próprio conteúdo e use direto no programa.</p></div>
+      <div class="card"><div class="ico">🎙</div><h3>Vinhetas</h3><p>Coloque a sua vinheta onde o cantor não está cantando e aprove cada trecho antes de aplicar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="planos">
+  <div class="wrap">
+    <h2>Comece grátis. Assine quando fizer sentido.</h2>
+    <p class="sub">Sem fidelidade: cancele quando quiser.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>FREE</h3>
+        <div class="price">R$ 0</div>
+        <div class="alt">Para conhecer o programa</div>
+        <ul>
+          <li>Até 3 vídeos por dia</li>
+          <li>Qualidade até 1080p</li>
+          <li>3 modelos de animação</li>
+          <li>Criação em lotes</li>
+          <li class="no">Marca d'água nos vídeos</li>
+          <li class="no">Sem abertura e intro</li>
+          <li class="no">Sem aceleração por placa de vídeo</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <span class="badge">7 DIAS GRÁTIS</span>
+        <h3>PRO</h3>
+        <div class="price">R$ 49,90 <small>/ mês</small></div>
+        <div class="alt">ou R$ 399,90 por ano (cerca de 33% de desconto)</div>
+        <ul>
+          <li>Vídeos sem limite e sem marca d'água</li>
+          <li>Todos os modelos de animação e os novos</li>
+          <li>Vários vídeos ao mesmo tempo</li>
+          <li>Aceleração por placa de vídeo</li>
+          <li>Abertura, intro e transição por canal</li>
+          <li>Vários canais de uma vez</li>
+          <li>Content ID, vinhetas e downloads em fila</li>
+        </ul>
+      </div>
+    </div>
+    <p class="plans-note">Novas contas ganham 7 dias de PRO (vagas limitadas), sem cartão. A assinatura é feita dentro do programa, com pagamento seguro pela Kiwify. Garantia de 7 dias.</p>
+  </div>
+</section>
+
+<section id="duvidas" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>Dúvidas frequentes</h2>
+    <p class="sub">&nbsp;</p>
+    <div class="faq">
+      <details><summary>Preciso instalar mais alguma coisa?</summary><p>Não. O instalador já leva tudo o que o programa precisa. Dois cliques, avançar, e ele abre pronto para usar. O After Effects da Adobe é opcional: sem ele, a Arte Animada faz o trabalho.</p></details>
+      <details><summary>O Windows mostrou "O Windows protegeu o computador". É seguro?</summary><p>Esse aviso aparece com programas novos que ainda não têm assinatura digital. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p></details>
+      <details><summary>Como funciona a conta?</summary><p>Na primeira abertura você cria uma conta com e-mail e senha. O programa envia um código de 6 números para o seu e-mail. Também dá para explorar o programa sem conta, mas para gerar vídeos é preciso entrar.</p></details>
+      <details><summary>Qual e-mail devo usar na assinatura?</summary><p>O mesmo e-mail da sua conta no programa. É por ele que o PRO é liberado automaticamente, em instantes. O programa copia o e-mail para você colar no pagamento.</p></details>
+      <details><summary>Posso usar em mais de um computador?</summary><p>Cada conta funciona em 1 computador por vez. Se você trocar de computador, dá para transferir a conta pelo próprio programa (há um limite de trocas por mês).</p></details>
+      <details><summary>Como cancelo ou peço reembolso?</summary><p>Você pode cancelar a assinatura quando quiser pela Kiwify, e tem 7 dias de garantia para pedir o reembolso. Qualquer dúvida: <a href="mailto:repnovostudio@gmail.com">repnovostudio@gmail.com</a>.</p></details>
+      <details><summary>Os meus vídeos e áudios vão para a internet?</summary><p>Não. Tudo é processado no seu computador. O servidor só cuida da sua conta, do plano e da contagem de vídeos do dia.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Pronto para produzir mais, com menos trabalho?</h2>
+    <p class="sub">Baixe, abra e crie o seu primeiro vídeo hoje.</p>
+    <a class="btn big" href="https://github.com/netododark/lkt-render-atualizacoes/releases/latest/download/Instalar-LKT-Render.exe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+      Baixar para Windows
+    </a>
+    <p class="fine">Windows 10 ou 11 de 64 bits · 183 MB</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Repnovo Studio. Todos os direitos reservados.</span>
+    <span>Suporte: <a href="mailto:repnovostudio@gmail.com">repnovostudio@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>
